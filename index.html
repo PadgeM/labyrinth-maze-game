@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Labyrinth</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <!-- MAIN MENU SCREEN -->
+      <section id="screenMenu" class="screen screen--menu">
+        <div class="menuCard">
+          <div class="menuHeader">
+            <div class="sigil big" aria-hidden="true"></div>
+            <div>
+              <h1 class="menuTitle">Try Your Luck: The Labyrinth</h1>
+              <p class="menuSubtitle">Five trials. One exit. Can you escape?</p>
+            </div>
+          </div>
+
+          <p class="menuFlavor">
+            Beyond these walls lies a living labyrinth. Five trials await you,
+            each one meaner than the last. Take a breath, center your mind, and
+            prepare to face the unknown.
+          </p>
+
+          <div class="menuActions">
+            <button class="btn primary" id="btnStart">
+              Enter the Labyrinth
+            </button>
+            <button class="btn" id="btnHow">How it works</button>
+            <button class="btn" id="btnResetScores">Reset scores</button>
+          </div>
+
+          <div id="howBox" class="howBox" style="display: none">
+            <p>
+              Move with WASD or Arrow Keys. Reach the glowing exit to clear the
+              trial. Each maze is randomly generated using Prim's algorithm,
+              which creates lots of junctions and dead ends.
+            </p>
+          </div>
+
+          <div class="scoreboard">
+            <h2>Top 3 this session</h2>
+            <ol id="scoreList" class="scoreList"></ol>
+            <p class="scoreHint">Times reset when you refresh the page.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- GAME SCREEN -->
+      <section
+        id="screenGame"
+        class="screen screen--game"
+        style="display: none"
+      >
+        <div class="topbar">
+          <div class="brand">
+            <div class="sigil" aria-hidden="true"></div>
+            <div>
+              <h1>Try Your Luck: The Labyrinth</h1>
+              <p>Escape the maze. Touch the exit to advance.</p>
+            </div>
+          </div>
+
+          <div class="hud">
+            <div class="pill"><span>Level</span><b id="hudLevel">1</b></div>
+            <div class="pill"><span>Time</span><b id="hudTime">0.0s</b></div>
+            <button class="btn good" id="btnRestart" title="Restart level">
+              Restart
+            </button>
+            <button class="btn danger" id="btnMenu" title="Back to menu">
+              Menu
+            </button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="canvasWrap">
+            <canvas id="game" width="800" height="520"></canvas>
+          </div>
+
+          <div class="side">
+            <div>
+              <h2>Controls</h2>
+              <p>
+                Move:
+                <span class="kbd">W</span><span class="kbd">A</span
+                ><span class="kbd">S</span><span class="kbd">D</span> or
+                <span class="kbd">Arrow Keys</span>
+              </p>
+              <p>
+                Restart: <span class="kbd">R</span> • Menu:
+                <span class="kbd">Esc</span>
+              </p>
+            </div>
+
+            <div>
+              <h2>Trials</h2>
+              <p>Clear a level to unlock the next.</p>
+              <div class="levelGrid" id="levelGrid"></div>
+            </div>
+
+            <div>
+              <h2>Tip</h2>
+              <p>
+                Dead ends are expected. The exit is placed far from the start.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
